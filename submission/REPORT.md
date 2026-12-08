@@ -60,6 +60,22 @@ Lần chạy đầu (timeout 30 s, máy đang bị tiến trình khác chiếm C
 
 ![Knee](../results/sweep.svg)
 
+## Chạy lại
+
+llama.cpp b13070 build sẵn `llama-b13070-bin-ubuntu-x64.tar.gz` (CPU), `export LLAMA_BIN_DIR=<thư mục giải nén>`, rồi:
+
+```bash
+python tools/get_models.py --tier smoke    # BF16 + llama-quantize → Q8_0, Q4_K_M
+python steps/1_kv.py --model models/Qwen3-0.6B-Q4_K_M.gguf --config data/configs/Qwen3-0.6B.json --cache-types f16 q8_0
+python steps/2_prompt_order.py --model models/Qwen3-0.6B-Q4_K_M.gguf          # 20 lượt, A:0 B:0 B:256, -np 1
+python steps/3_quant.py --models models/Qwen3-0.6B-BF16.gguf models/Qwen3-0.6B-Q8_0.gguf models/Qwen3-0.6B-Q4_K_M.gguf \
+    --base-model models/Qwen3-0.6B-BF16.gguf --repeats 3                       # -c 512, 8 chunk
+python steps/4_sweep.py --model models/Qwen3-0.6B-Q8_0.gguf --np 1 2 4 --rates 0.02 0.04 0.06 0.1 --n 8 \
+    --timeout 180 --stop-factor 100 --slo-ttft 2 --slo-itl 0.1
+```
+
+Cờ llama-server đầy đủ của từng lần chạy được lưu trong trường `argv` của các file `results/*.json`. Mốc thời gian: `gate.json` và dự đoán task 2 ghi lúc 16:02 ngày 08/12, trước task 2 (16:43) và task 3 (17:00).
+
 ## Giới hạn
 
 - **Model 0,6B, không phải 8B của đề**; với 8B mỗi request lâu hơn nhiều lần, nên trên máy này càng không đạt SLO.

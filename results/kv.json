@@ -1,6 +1,6 @@
 {
- "created": "2026-12-08T16:02:30+0700",
- "engine": "llama.cpp version: 1.1.1-dev (build 13070, commit b40e0def7) built with GNU 11.4.0 for Linux x86_64",
+ "created": "2026-12-08T22:03:02+0700",
+ "engine": "llama.cpp version: 1.1.1-dev (build 13070, commit b40e0def7) built with GNU 13.3.0 for Linux x86_64",
  "machine": {
   "os": "Linux 7.2.15-76070215-generic",
   "arch": "x86_64",

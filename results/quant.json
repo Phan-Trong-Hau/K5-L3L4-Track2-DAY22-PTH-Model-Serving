@@ -1,6 +1,6 @@
 {
- "created": "2026-12-08T17:00:35+0700",
- "engine": "llama.cpp version: 1.1.1-dev (build 13070, commit b40e0def7) built with GNU 11.4.0 for Linux x86_64",
+ "created": "2026-12-08T22:08:51+0700",
+ "engine": "llama.cpp version: 1.1.1-dev (build 13070, commit b40e0def7) built with GNU 13.3.0 for Linux x86_64",
  "machine": {
   "os": "Linux 7.2.15-76070215-generic",
   "arch": "x86_64",
@@ -14,40 +14,42 @@
   "min_same_top_pct": 85,
   "max_vi_drop_pts": 5,
   "why": "Ghi trước khi đo: model 0.6B nhạy với quant hơn 8B nên nới KLD lên 0.1 và same-top 85 %, nhưng không cho tụt quá 5 điểm trên task LogiX tiếng Việt so với bản lớn nhất vì đó là việc thật của trợ lý.",
-  "file_edited": "2026-12-08T16:02:39"
+  "file_edited": "2026-12-08T21:28:16"
  },
  "kld_base": "Qwen3-0.6B-BF16.kld",
  "rows": [
   {
    "model": "Qwen3-0.6B-BF16.gguf",
    "size_gib": 1.1158947348594666,
-   "pp512_tok_s": 71.418833,
-   "pp512_std": 7.646036,
-   "tg128_tok_s": 2.071043,
-   "tg128_std": 0.091306,
+   "pp512_tok_s": 1633.448601,
+   "pp512_std": 100.603887,
+   "tg128_tok_s": 73.424943,
+   "tg128_std": 0.104282,
    "tg128_samples": [
-    2.00454,
-    2.17514,
-    2.03344
+    73.5445,
+    73.5044,
+    73.4333,
+    73.347,
+    73.2955
    ],
-   "repeats": 3,
+   "repeats": 5,
    "model_type": "qwen3 0.6B BF16",
-   "device": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+   "device": "NVIDIA GeForce GTX 1650",
    "kld": {
-    "mean_kld": -0.0,
-    "kld_99": 3.5e-05,
-    "same_top_pct": 100.0,
-    "ppl_q": 5.895981,
+    "mean_kld": 3.1e-05,
+    "kld_99": 0.000274,
+    "same_top_pct": 99.755,
+    "ppl_q": 5.89436,
     "ppl_base": 5.895976,
-    "ppl_ratio": 1.000001,
+    "ppl_ratio": 0.999726,
     "ctx": 512,
     "chunks": 8,
     "log": "results/logs/kld-Qwen3-0.6B-BF16.log"
    },
    "vi": {
     "n": 30,
-    "correct": 21,
-    "score_pct": 70.0,
+    "correct": 22,
+    "score_pct": 73.33333333333333,
     "items": [
      {
       "id": "vi00",
@@ -108,9 +110,9 @@
      {
       "id": "vi07",
       "kind": "phone3",
-      "ok": false,
+      "ok": true,
       "answer": "969",
-      "output": "396",
+      "output": "3 chữ số cuối: 969",
       "error": ""
      },
      {
@@ -303,33 +305,35 @@
   {
    "model": "Qwen3-0.6B-Q8_0.gguf",
    "size_gib": 0.5955318808555603,
-   "pp512_tok_s": 57.371697,
-   "pp512_std": 2.562106,
-   "tg128_tok_s": 4.88015,
-   "tg128_std": 2.57748,
+   "pp512_tok_s": 1044.048387,
+   "pp512_std": 2.584369,
+   "tg128_tok_s": 136.701473,
+   "tg128_std": 0.259455,
    "tg128_samples": [
-    7.82543,
-    3.03683,
-    3.77819
+    137.142,
+    136.731,
+    136.527,
+    136.557,
+    136.551
    ],
-   "repeats": 3,
+   "repeats": 5,
    "model_type": "qwen3 0.6B Q8_0",
-   "device": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+   "device": "NVIDIA GeForce GTX 1650",
    "kld": {
-    "mean_kld": 0.001321,
-    "kld_99": 0.011699,
-    "same_top_pct": 97.5,
-    "ppl_q": 5.895966,
+    "mean_kld": 0.001519,
+    "kld_99": 0.012342,
+    "same_top_pct": 97.745,
+    "ppl_q": 5.890081,
     "ppl_base": 5.895976,
-    "ppl_ratio": 0.999998,
+    "ppl_ratio": 0.999,
     "ctx": 512,
     "chunks": 8,
     "log": "results/logs/kld-Qwen3-0.6B-Q8_0.log"
    },
    "vi": {
     "n": 30,
-    "correct": 22,
-    "score_pct": 73.33333333333333,
+    "correct": 21,
+    "score_pct": 70.0,
     "items": [
      {
       "id": "vi00",
@@ -392,7 +396,7 @@
       "kind": "phone3",
       "ok": true,
       "answer": "969",
-      "output": "3 chữ số cuối: 969",
+      "output": "Ba số cuối điện thoại của khách là 969.",
       "error": ""
      },
      {
@@ -400,7 +404,7 @@
       "kind": "time_add",
       "ok": false,
       "answer": "16:45",
-      "output": "15:15 + 90 phút = 16:05",
+      "output": "15:15 + 90 phút = 21:05",
       "error": ""
      },
      {
@@ -408,7 +412,7 @@
       "kind": "medical",
       "ok": true,
       "answer": "có",
-      "output": "có",
+      "output": "Có.",
       "error": ""
      },
      {
@@ -438,9 +442,9 @@
      {
       "id": "vi13",
       "kind": "cod_rule",
-      "ok": true,
+      "ok": false,
       "answer": "không",
-      "output": "Không.",
+      "output": "Có.",
       "error": ""
      },
      {
@@ -472,7 +476,7 @@
       "kind": "phone3",
       "ok": false,
       "answer": "083",
-      "output": "Ba số cuối điện thoại của khách là 9083.",
+      "output": "Ba số cuối điện thoại của khách là 908.",
       "error": ""
      },
      {
@@ -488,7 +492,7 @@
       "kind": "medical",
       "ok": false,
       "answer": "không",
-      "output": "có",
+      "output": "Có.",
       "error": ""
      },
      {
@@ -574,7 +578,7 @@
     ]
    },
    "gate": {
-    "vi_drop_pts_vs_ref": -3.3333333333333286,
+    "vi_drop_pts_vs_ref": 3.3333333333333286,
     "reference": "Qwen3-0.6B-BF16.gguf",
     "door1_kld": true,
     "door2_long_context": null,
@@ -585,33 +589,35 @@
   {
    "model": "Qwen3-0.6B-Q4_K_M.gguf",
    "size_gib": 0.3694605231285095,
-   "pp512_tok_s": 187.937711,
-   "pp512_std": 44.630551,
-   "tg128_tok_s": 15.509225,
-   "tg128_std": 2.798687,
+   "pp512_tok_s": 1052.952552,
+   "pp512_std": 3.653755,
+   "tg128_tok_s": 175.44909,
+   "tg128_std": 0.419568,
    "tg128_samples": [
-    18.6838,
-    14.4454,
-    13.3984
+    175.994,
+    175.785,
+    175.163,
+    175.018,
+    175.287
    ],
-   "repeats": 3,
+   "repeats": 5,
    "model_type": "qwen3 0.6B Q4_K - Medium",
-   "device": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+   "device": "NVIDIA GeForce GTX 1650",
    "kld": {
-    "mean_kld": 0.0606,
-    "kld_99": 0.503723,
-    "same_top_pct": 84.853,
-    "ppl_q": 6.156733,
+    "mean_kld": 0.056667,
+    "kld_99": 0.487087,
+    "same_top_pct": 85.49,
+    "ppl_q": 6.123975,
     "ppl_base": 5.895976,
-    "ppl_ratio": 1.044226,
+    "ppl_ratio": 1.03867,
     "ctx": 512,
     "chunks": 8,
     "log": "results/logs/kld-Qwen3-0.6B-Q4_K_M.log"
    },
    "vi": {
     "n": 30,
-    "correct": 16,
-    "score_pct": 53.333333333333336,
+    "correct": 17,
+    "score_pct": 56.666666666666664,
     "items": [
      {
       "id": "vi00",
@@ -626,7 +632,7 @@
       "kind": "plate",
       "ok": true,
       "answer": "51C-205.66",
-      "output": "LX13204592 - biển số 51C-205.66",
+      "output": "Biển số: 51C-205.66",
       "error": ""
      },
      {
@@ -674,7 +680,7 @@
       "kind": "phone3",
       "ok": true,
       "answer": "969",
-      "output": "3 chữ số cuối: 969",
+      "output": "3 chữ số cuối là 969.",
       "error": ""
      },
      {
@@ -682,7 +688,7 @@
       "kind": "time_add",
       "ok": false,
       "answer": "16:45",
-      "output": "15:15 + 90 phút = 21:00",
+      "output": "15:15 + 90 phút = 21:00.",
       "error": ""
      },
      {
@@ -736,9 +742,9 @@
      {
       "id": "vi15",
       "kind": "overload",
-      "ok": false,
+      "ok": true,
       "answer": "không",
-      "output": "có.",
+      "output": "Không.",
       "error": ""
      },
      {
@@ -786,7 +792,7 @@
       "kind": "plate",
       "ok": false,
       "answer": "43H-423.61",
-      "output": "LX15546167.",
+      "output": "LX15546167",
       "error": ""
      },
      {
@@ -794,7 +800,7 @@
       "kind": "depot_city",
       "ok": true,
       "answer": "Đà Nẵng",
-      "output": "Điểm đang nằm ở tỉnh/thành Đà Nẵng.",
+      "output": "Đà Nẵng",
       "error": ""
      },
      {
@@ -802,7 +808,7 @@
       "kind": "cod_rule",
       "ok": false,
       "answer": "không",
-      "output": "có",
+      "output": "Có.",
       "error": ""
      },
      {
@@ -816,9 +822,9 @@
      {
       "id": "vi25",
       "kind": "overload",
-      "ok": true,
+      "ok": false,
       "answer": "có",
-      "output": "Có.",
+      "output": "Không.",
       "error": ""
      },
      {
@@ -840,9 +846,9 @@
      {
       "id": "vi28",
       "kind": "time_add",
-      "ok": false,
+      "ok": true,
       "answer": "11:30",
-      "output": "10:00 + 90 phút = 19:30.",
+      "output": "10:00 + 90 phút = 10:00 + 1 giờ 30 phút = 11:30",
       "error": ""
      },
      {
@@ -858,7 +864,7 @@
    "gate": {
     "vi_drop_pts_vs_ref": 16.666666666666664,
     "reference": "Qwen3-0.6B-BF16.gguf",
-    "door1_kld": false,
+    "door1_kld": true,
     "door2_long_context": null,
     "door3_vi_tasks": false,
     "pass": false

@@ -1,0 +1,1 @@
+Dự đoán (ghi 2026-12-08T16:02:39+07:00, trước khi chạy task 2): A cache_n ≈ toàn bộ khối cố định (~2.9k token) từ lượt 2, TTFT thấp; B reuse 0 cache_n ≈ 0–vài token, TTFT ≈ lượt lạnh mọi lượt; B reuse 256 có thể cứu một phần nhờ KV shift.

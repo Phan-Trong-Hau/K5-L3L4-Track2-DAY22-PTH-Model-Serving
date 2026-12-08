@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.1,
+ "min_same_top_pct": 85,
+ "max_vi_drop_pts": 5,
+ "why": "Ghi trước khi đo: model 0.6B nhạy với quant hơn 8B nên nới KLD lên 0.1 và same-top 85 %, nhưng không cho tụt quá 5 điểm trên task LogiX tiếng Việt so với bản lớn nhất vì đó là việc thật của trợ lý."
 }

@@ -1,6 +1,10 @@
 {
- "note": "một phần: lượt chạy bị dừng do máy thiếu RAM trước khi tới 32k và Q4_K_M; các dòng chép từ log",
  "engine": "llama.cpp b13070 CUDA 12.8",
+ "depths": [
+  0.1,
+  0.5,
+  0.9
+ ],
  "rows": [
   {
    "model": "Qwen3-0.6B-Q8_0.gguf",
@@ -55,6 +59,122 @@
    "output": "DN-5062",
    "ok": true,
    "seconds": 52.6
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 8247,
+   "depth": 0.1,
+   "code": "LX-7429",
+   "output": "LX-7429",
+   "ok": true,
+   "seconds": 20.1
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 8248,
+   "depth": 0.5,
+   "code": "KH-3816",
+   "output": "KH-3816",
+   "ok": true,
+   "seconds": 20.1
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 8248,
+   "depth": 0.9,
+   "code": "DN-5062",
+   "output": "DN-5062",
+   "ok": true,
+   "seconds": 14.3
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 16437,
+   "depth": 0.1,
+   "code": "LX-7429",
+   "output": "LX-7429",
+   "ok": true,
+   "seconds": 64.5
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 16437,
+   "depth": 0.5,
+   "code": "KH-3816",
+   "output": "KH-3816",
+   "ok": true,
+   "seconds": 50.4
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 16438,
+   "depth": 0.9,
+   "code": "DN-5062",
+   "output": "DN-5062",
+   "ok": true,
+   "seconds": 47.5
+  },
+  {
+   "model": "Qwen3-0.6B-Q8_0.gguf",
+   "len_tokens": 32063,
+   "depth": 0.1,
+   "code": "LX-7429",
+   "output": "LX-7429",
+   "ok": true,
+   "seconds": 242.0
+  },
+  {
+   "model": "Qwen3-0.6B-Q8_0.gguf",
+   "len_tokens": 32062,
+   "depth": 0.5,
+   "code": "KH-3816",
+   "output": "KH-3816",
+   "ok": true,
+   "seconds": 244.6
+  },
+  {
+   "model": "Qwen3-0.6B-Q8_0.gguf",
+   "len_tokens": 32064,
+   "depth": 0.9,
+   "code": "DN-5062",
+   "output": "DN-5062",
+   "ok": true,
+   "seconds": 196.2
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 32063,
+   "depth": 0.1,
+   "code": "LX-7429",
+   "output": "LX-7429",
+   "ok": true,
+   "seconds": 237.1
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 32062,
+   "depth": 0.5,
+   "code": "KH-3816",
+   "output": "KH-3816",
+   "ok": true,
+   "seconds": 239.0
+  },
+  {
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "len_tokens": 32064,
+   "depth": 0.9,
+   "code": "DN-5062",
+   "output": "DN-5062",
+   "ok": true,
+   "seconds": 191.7
   }
- ]
+ ],
+ "summary": {
+  "Qwen3-0.6B-Q8_0.gguf @ 8k": "3/3",
+  "Qwen3-0.6B-Q8_0.gguf @ 16k": "3/3",
+  "Qwen3-0.6B-Q4_K_M.gguf @ 8k": "3/3",
+  "Qwen3-0.6B-Q4_K_M.gguf @ 16k": "3/3",
+  "Qwen3-0.6B-Q8_0.gguf @ 32k": "3/3",
+  "Qwen3-0.6B-Q4_K_M.gguf @ 32k": "3/3"
+ }
 }

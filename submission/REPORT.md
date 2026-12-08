@@ -1,6 +1,6 @@
 # LAB 22 · Báo cáo: engine + quant nào cho Trợ lý Vận hành trên máy của chúng tôi?
 
-Nhóm: Phan Trọng Hậu · Máy: laptop Intel Core i5-11300H (4 nhân / 8 luồng), RAM 15 GB, GPU NVIDIA GeForce GTX 1650 4 GB (driver 595.104, CUDA 13.2) · Engine + phiên bản: llama.cpp b13070 (commit b40e0def7), bản build sẵn `ubuntu-cuda-12.8-x64`, mọi layer trên GPU (log: `using device CUDA0`)
+Nhóm: Phan Trọng Hậu (MSSV 2A202603547) · Máy: laptop Intel Core i5-11300H (4 nhân / 8 luồng), RAM 15 GB, GPU NVIDIA GeForce GTX 1650 4 GB (driver 595.104, CUDA 13.2) · Engine + phiên bản: llama.cpp b13070 (commit b40e0def7), bản build sẵn `ubuntu-cuda-12.8-x64`, mọi layer trên GPU (log: `using device CUDA0`)
 Model: Qwen3-0.6B (tier `smoke`, không phải Qwen3-8B của đề: GPU chỉ có 4 GB VRAM, Qwen3-8B Q4_K_M nặng 5 GB; không có base logits 8B) · Ngày đo: 08/12/2026
 
 ## Khuyến nghị
@@ -73,7 +73,7 @@ Lần đo đầu dùng bản build CPU (`results/cpu/`, cùng model, cùng gate)
 | `--prefix unique` (`-np 2 4`) | không knee: mỗi request ~3k token prefill lạnh, p95 13,5 / 12,8 s ngay ở 0,094 req/s; prefix cache là điều kiện để đạt SLO | `results/optional/sweep_unique.json` |
 | `--burstiness 0.5` (`-np 2 4`) | knee rơi xuống 0,77 req/s cho cả hai: tải dồn cục cần dư năng lực ~2,5× | `results/optional/sweep_burst.json` |
 | KV q8_0 (`--kv-type q8_0`, `-np 2 4`, cờ mới thêm vào `steps/4_sweep.py`) | knee 2,94 req/s cho cả hai, ITL 13–23 ms. Cao hơn knee f16 cùng `-np` (1,0) ở lượt chính; hai lượt chạy khác thời điểm và lượt KV q8_0 chạy khi máy còn thiếu RAM, nên chênh này chưa đủ tin để kết luận KV q8_0 tăng knee. Lợi ích chắc chắn: KV nhỏ gần một nửa (238 vs 448 MiB mỗi 4k), đủ chỗ cho ~2× slot trong cùng VRAM | `results/optional/sweep_kvq8.json` |
-| Cửa 2 · needle (`tools/needle.py`, mới) | Q8_0: 3/3 ở 8k, 3/3 ở 16k (độ sâu 10/50/90 %). Lượt chạy bị dừng do máy thiếu RAM trước 32k và trước Q4_K_M: **chưa đo** | `results/optional/needle.json` |
+| Cửa 2 · needle (`tools/needle.py`, mới) | **18/18 đúng**: Q8_0 và Q4_K_M đều tìm đúng mã ở 8k, 16k và 32k token, độ sâu 10/50/90 %. Cửa 2 không phân biệt được hai bản quant ở model này; Q4_K_M vẫn trượt gate vì cửa 3. Ở 32k mỗi câu mất ~3–4 phút (KV ~3,5 GiB tràn khỏi 4 GB VRAM) | `results/optional/needle.json` |
 | $/1M token tại knee | giả định thuê GPU cỡ GTX 1650 giá $0,10/giờ: tại knee `-np 1` goodput 1,69 req/s × 32 token ra ≈ 54 token/s ≈ **$0,51 / 1M token đầu ra** (chưa tính ~3k token vào mỗi request, phần lớn lấy từ cache) | tính tay từ `results/sweep.json` |
 
 ## Chạy lại
@@ -99,5 +99,5 @@ Cờ llama-server đầy đủ của từng lần chạy được lưu trong tr�
 - **Máy dùng chung:** trình duyệt, Zoom và `ollama serve` chạy song song; RAM có lúc cạn (một lượt chạy bị dừng vì thiếu RAM). Hai lượt sweep khác thời điểm cho knee khác nhau ở cùng `-np` (xem dòng KV q8_0), nên knee chỉ nên đọc với sai số cỡ ±1 mức rate.
 - **20 request mỗi mức rate**: p95 của 20 giá trị là giá trị thứ 19, nhạy với vài request xui.
 - Gate và dự đoán được ghi trước lượt đo CPU; lượt đo GPU dùng lại đúng các ngưỡng đó, nhưng lúc chạy lại trên GPU chúng tôi đã biết kết quả CPU.
-- Tập KLD nhỏ (8 chunk × 512 token, văn bản LogiX tự sinh). 30 task tiếng Việt chỉ đủ thấy chênh lớn. Cửa 2 mới đo được một phần (Q8_0, 8k và 16k).
+- Tập KLD nhỏ (8 chunk × 512 token, văn bản LogiX tự sinh). 30 task tiếng Việt chỉ đủ thấy chênh lớn. Cửa 2 chỉ có 3 vị trí × 3 độ dài với một kiểu kim đơn giản (mã chữ-số), dễ hơn nhiều so với truy xuất thật.
 - Giá $/1M token là giả định, không phải giá thuê thật.
